@@ -19,6 +19,10 @@ public final class GitHubSearchClauses {
         return "-" + clause;
     }
 
+    public static String noAssignee() {
+        return "no:assignee";
+    }
+
     public static String noLinkedPr() {
         return "-linked:pr";
     }

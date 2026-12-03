@@ -7,6 +7,7 @@ import static io.quarkus.github.lottery.github.GitHubSearchClauses.commenter;
 import static io.quarkus.github.lottery.github.GitHubSearchClauses.created;
 import static io.quarkus.github.lottery.github.GitHubSearchClauses.isIssue;
 import static io.quarkus.github.lottery.github.GitHubSearchClauses.label;
+import static io.quarkus.github.lottery.github.GitHubSearchClauses.noAssignee;
 import static io.quarkus.github.lottery.github.GitHubSearchClauses.noLinkedPr;
 import static io.quarkus.github.lottery.github.GitHubSearchClauses.not;
 import static io.quarkus.github.lottery.github.GitHubSearchClauses.repo;
@@ -214,8 +215,8 @@ public class GitHubRepository implements AutoCloseable {
     }
 
     /**
-     * Lists issues or pull requests with the given labels that were never acted on (commented)
-     * by the team and were last updated before the given instant.
+     * Lists unassigned issues or pull requests with the given labels that were never acted on (commented)
+     * by the team and were created between the given instants.
      *
      * @param filterLabel A secondary GitHub label; all returned issues must have been assigned that label.
      *        This label is not relevant to determining the last action.
@@ -234,6 +235,7 @@ public class GitHubRepository implements AutoCloseable {
                 .isOpen()
                 .q(label(filterLabel))
                 .q(not(anyLabel(ignoreLabels)))
+                .q(noAssignee())
                 .q(noLinkedPr())
                 .q(created(createdAfter, createdBefore))
                 .sort(GHIssueSearchBuilder.Sort.CREATED)

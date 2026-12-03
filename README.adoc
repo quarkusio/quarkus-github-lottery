@@ -138,7 +138,7 @@ that may be stalled and require intervention from maintainers or reporters.
 Issues/PRs in "maintenance" notifications will be split in several categories:
 
 Created::
-Issues or PRs that just got created in your area.
+Unassigned issues or PRs that just got created in your area.
 +
 Please review, ask for reproducer/information, or plan future work.
 Feedback Needed::
